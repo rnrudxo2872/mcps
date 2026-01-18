@@ -1,0 +1,29 @@
+{
+    "name": "commit-blog-mcp",
+    "version": "1.0.0",
+    "description": "MCP server for reading Git commits and diffs to generate TIL blog posts",
+    "main": "build/index.js",
+    "type": "module",
+    "scripts": {
+        "build": "tsc",
+        "watch": "tsc --watch",
+        "prepare": "npm run build"
+    },
+    "keywords": [
+        "mcp",
+        "git",
+        "blog",
+        "til",
+        "commit"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.0.4",
+        "simple-git": "^3.27.0"
+    },
+    "devDependencies": {
+        "@types/node": "^22.10.5",
+        "typescript": "^5.7.2"
+    }
+}
