@@ -56,6 +56,13 @@ Claude가 다음 리소스들을 활용하여 블로그 포스트를 생성합�
 - **`get_commit_diff`**: 특정 커밋의 상세 diff 가져오기
     - 파라미터: `hash` (커밋 해시)
 
+### Prompts
+
+- **`create-til`**: TIL(Today I Learned) 작성 프롬프트
+    - 오늘의 커밋 내역을 자동으로 가져와서 TIL 블로그 포스트를 작성합니다
+    - 문서 마지막에 자동으로 "_made by Koo via commit-blog MCP_" 서명이 추가됩니다
+    - 선택적 파라미터: `style` (기본값: markdown)
+
 ## 프롬프트 예시
 
 ### TIL 작성

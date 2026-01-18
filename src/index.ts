@@ -7,6 +7,8 @@ import {
     ReadResourceRequestSchema,
     CallToolRequestSchema,
     ListToolsRequestSchema,
+    ListPromptsRequestSchema,
+    GetPromptRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { GitOperations } from "./git-operations.js";
 
@@ -26,6 +28,7 @@ const server = new Server(
         capabilities: {
             resources: {},
             tools: {},
+            prompts: {},
         },
     },
 );
@@ -125,6 +128,72 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
             },
         ],
     };
+});
+
+/**
+ * Prompts 목록 핸들러
+ */
+server.setRequestHandler(ListPromptsRequestSchema, async () => {
+    return {
+        prompts: [
+            {
+                name: "create-til",
+                description: "오늘의 커밋으로 TIL(Today I Learned) 블로그 포스트를 작성합니다.",
+                arguments: [
+                    {
+                        name: "style",
+                        description: "블로그 포스트 스타일 (기본값: markdown)",
+                        required: false,
+                    },
+                ],
+            },
+        ],
+    };
+});
+
+/**
+ * Prompt 가져오기 핸들러
+ */
+server.setRequestHandler(GetPromptRequestSchema, async (request) => {
+    const { name, arguments: args } = request.params;
+
+    if (name === "create-til") {
+        const commits = await gitOps.getTodayCommits();
+        const style = (args?.style as string) || "markdown";
+
+        // 커밋 정보를 텍스트로 변환
+        let commitsText = "오늘의 커밋 목록:\n\n";
+        for (const commit of commits) {
+            commitsText += `- [${commit.hash.substring(0, 7)}] ${commit.message} (${commit.author})\n`;
+        }
+
+        return {
+            messages: [
+                {
+                    role: "user",
+                    content: {
+                        type: "text",
+                        text: `오늘의 Git 커밋 내역을 바탕으로 TIL(Today I Learned) 블로그 포스트를 작성해주세요.
+
+${commitsText}
+
+다음 형식으로 작성해주세요:
+1. 오늘 작업한 내용 요약
+2. 주요 변경사항 (커밋별로)
+3. 배운 점이나 트러블슈팅
+4. 다음에 할 일
+
+**중요**: 문서 마지막에 반드시 다음 문구를 추가해주세요:
+
+---
+*made by Koo via commit-blog MCP*`,
+                    },
+                },
+            ],
+        };
+    }
+
+    throw new Error(`Unknown prompt: ${name}`);
 });
 
 /**
