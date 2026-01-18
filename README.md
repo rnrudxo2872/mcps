@@ -12,11 +12,7 @@ npm run build
 
 ## 사용 방법
 
-### Claude Desktop에서 사용
-
-Claude Desktop 설정 파일을 수정합니다:
-
-**macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+MCP 설정 파일을 수정합니다:
 
 ```json
 {
