@@ -5,9 +5,18 @@ export class GitOperations {
     private git: SimpleGit;
     private repoPath: string;
 
-    constructor(repoPath: string = process.cwd()) {
+    constructor(repoPath?: string) {
+        this.repoPath = repoPath || "";
+        this.git = simpleGit(repoPath || process.cwd());
+    }
+
+    /**
+     * 저장소 경로를 변경합니다.
+     */
+    async setRepoPath(repoPath: string): Promise<boolean> {
         this.repoPath = repoPath;
         this.git = simpleGit(repoPath);
+        return await this.isValidRepo();
     }
 
     /**
